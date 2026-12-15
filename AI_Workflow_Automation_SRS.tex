@@ -1,0 +1,1460 @@
+\documentclass[a4paper,11pt,oneside]{report}
+
+%---------------------------------------------------------------
+% PAGE FORMAT
+%---------------------------------------------------------------
+\usepackage[a4paper,top=1in,bottom=1in,left=30mm,right=23mm,
+headheight=15pt,headsep=0.25in,footskip=0.4in]{geometry}
+
+%---------------------------------------------------------------
+% PACKAGES
+%---------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[scale=.91]{tgheros}
+\usepackage[table]{xcolor}
+\definecolor{ink}{HTML}{19344C}
+\definecolor{accent}{HTML}{006961}
+\definecolor{line}{HTML}{A7BBC4}
+\definecolor{wash}{HTML}{E7F1F2}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{etoolbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
+
+%---------------------------------------------------------------
+% DIAGRAM STYLES
+%---------------------------------------------------------------
+\tikzset{
+  srsbox/.style={draw,rounded corners,thick,align=center,minimum width=2.8cm,minimum height=0.8cm,fill=wash,font=\small},
+  srsdb/.style={cylinder,shape border rotate=90,aspect=0.25,draw,thick,align=center,minimum height=0.9cm,minimum width=2.2cm,fill=blue!8,font=\small},
+  entity/.style={draw,thick,align=left,text width=3.1cm,font=\scriptsize,inner sep=5pt,fill=wash,rounded corners=2pt},
+  classbox/.style={draw,thick,align=left,text width=3.2cm,font=\scriptsize,inner sep=4pt,fill=wash,rounded corners=2pt},
+  usecase/.style={ellipse,draw,thick,align=center,font=\scriptsize,minimum width=3.2cm,minimum height=0.75cm,fill=wash},
+  srsarrow/.style={-{Stealth[length=2.2mm]},thick},
+  srsline/.style={thick}
+}
+
+%---------------------------------------------------------------
+% PROJECT INFORMATION
+%---------------------------------------------------------------
+\newcommand{\projectname}{AI Workflow Automation}
+\newcommand{\projecttitle}{Software Requirements Specification for an AI-Powered Workflow Automation Platform}
+\newcommand{\authorname}{Jawad Ahmad}
+\newcommand{\authorreg}{LEF23EBSCS122}
+\newcommand{\coauthorname}{Zaeem Ismail}
+\newcommand{\coauthorreg}{LEF23EBSCS136}
+\newcommand{\thirdauthorname}{Huzaifa Butt}
+\newcommand{\thirdauthorreg}{LEF23EBSCS130}
+\newcommand{\supervisorname}{Sheikh Ahmed}
+\newcommand{\projectid}{CC411}
+\newcommand{\submissiondate}{\today}
+\newcommand{\documentversion}{1.0}
+
+%---------------------------------------------------------------
+% PARAGRAPH AND PAGE FORMATTING
+%---------------------------------------------------------------
+\linespread{1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{1}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=0pt,leftmargin=1.5em}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=0pt,leftmargin=1.8em}
+
+\newcommand{\pageidentity}{
+  \fancyhf{}
+  \fancyhead[L]{\small\sffamily\bfseries\color{ink}\projectname}
+  \fancyhead[R]{\small\sffamily\color{accent}Software Requirements Specification}
+  \fancyfoot[L]{\small\sffamily\color{ink}Punjab College Lahore (Main)}
+  \fancyfoot[R]{\small\sffamily\color{ink}\projectid\quad / \quad v\documentversion\qquad\textbf{\thepage}}
+  \renewcommand{\headrulewidth}{0.3pt}
+}
+\pagestyle{fancy}
+\pageidentity
+\fancypagestyle{plain}{\pageidentity}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}\huge}
+  {\large\color{accent}CHAPTER \thechapter}{4pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{14pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{accent}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{ink}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
+\captionsetup{font={small,sf},labelfont={bf,color=accent},labelsep=quad}
+\arrayrulecolor{line}
+\setlength{\arrayrulewidth}{.35pt}
+\renewcommand{\arraystretch}{1.28}
+
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{longtable}{\small\setlength{\tabcolsep}{3.5pt}}
+\AtBeginEnvironment{tabularx}{\small}
+
+\hypersetup{hidelinks,pdftitle={\projecttitle},pdfauthor={\authorname, \coauthorname, \thirdauthorname}}
+\newcommand{\coverlabel}[1]{{\small\bfseries\color{accent}#1\par}}
+
+\begin{document}
+
+%===============================================================
+% TITLE PAGE
+%===============================================================
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \sffamily\color{ink}
+  \coverlabel{PUNJAB COLLEGE \hfill FINAL YEAR PROJECT}
+  Department of Computer Science \& Information Technology
+  \par\vspace{26mm}
+  {\color{accent}\rule{22mm}{2.5pt}\par}
+  {\fontsize{32}{38}\selectfont\bfseries \projectname\par}
+  {\Large Software Requirements Specification\par}
+  \vspace{6mm}
+  Project \projectid\quad / \quad Version \documentversion\quad / \quad Draft for review\par
+  \vfill
+  \begin{minipage}[t]{.60\linewidth}
+    \coverlabel{PREPARED BY}
+    \begin{tabular}{@{}l@{\hspace{8mm}}l@{}}
+      \authorname & \authorreg\\
+      \coauthorname & \coauthorreg\\
+      \thirdauthorname & \thirdauthorreg
+    \end{tabular}
+  \end{minipage}%
+  \begin{minipage}[t]{.4\linewidth}
+    \coverlabel{PROJECT SUPERVISOR}
+    \supervisorname
+  \end{minipage}
+  \par\vspace{24mm}
+  {\color{line}\rule{\linewidth}{.6pt}\par}
+  \textbf{University of Education Lahore}\hfill\submissiondate\par
+  Punjab College, 31-C Noon Avenue, New Muslim Town, Lahore
+
+\end{titlepage}
+
+%===============================================================
+% DOCUMENT CONTROL
+%===============================================================
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+
+\chapter*{Document Control}
+\addcontentsline{toc}{chapter}{Document Control}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Document Title} & Software Requirements Specification (SRS) \\
+\hline
+\textbf{Project} & AI-Powered Workflow Automation Platform \\
+\hline
+\textbf{Project ID} & \projectid \\
+\hline
+\textbf{Version} & \documentversion \\
+\hline
+\textbf{Prepared By} & \authorname\ (\authorreg), \coauthorname\ (\coauthorreg), \thirdauthorname\ (\thirdauthorreg) \\
+\hline
+\textbf{Project Type} & Final Year Project (Team Project) \\
+\hline
+\textbf{Institution} & Punjab College, 31-C Noon Avenue, New Muslim Town, Lahore \\
+\hline
+\textbf{University} & University of Education Lahore \\
+\hline
+\textbf{Supervisor} & \supervisorname \\
+\hline
+\textbf{Status} & Draft for review \\
+\hline
+\end{tabularx}
+
+\end{table}
+
+\section*{Revision History}
+\addcontentsline{toc}{section}{Revision History}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.5cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.8cm}|}
+\hline
+\rowcolor{wash}
+\textbf{Version} & \textbf{Date} & \textbf{Description} & \textbf{Author}\\
+\hline
+1.0 & \submissiondate & Initial SRS draft prepared for review. & Project Team\\
+\hline
+\end{tabularx}
+
+\end{table}
+
+\section*{Project Summary}
+The platform lets users connect tasks in a visual editor and run them in the background. For example, a workflow can fetch records from an API, filter them by a condition and send the matching records to an AI agent for summarization. The agent can use only the tools enabled for that node.
+
+Each run is tied to a saved workflow version. The owner can inspect the outcome of each step and identify the point of failure without exposing credentials in the logs.
+
+\begingroup
+\setlength{\parskip}{0pt}
+\tableofcontents
+\clearpage
+\listoffigures
+\begingroup
+\let\clearpage\relax
+\listoftables
+\endgroup
+\clearpage
+
+\endgroup
+
+%===============================================================
+% CHAPTER 1
+%===============================================================
+\pagenumbering{arabic}
+\chapter{Introduction}
+
+\section{Purpose}
+
+This specification defines the behavior, interfaces and acceptance criteria for the AI Workflow Automation platform. The project team uses requirement IDs to link implementation work to tests. The supervisor and evaluators can use the same IDs to check the evidence for each feature.
+
+\section{Project Scope}
+The initial release is a web-based academic prototype. Users connect nodes on a canvas to define the order of operations and the data each step receives. The engine treats the workflow as a directed acyclic graph (DAG). A background worker processes queued runs so the user can monitor progress while work continues.
+
+\subsection{In-Scope Features}
+\begin{itemize}
+  \item \textbf{Accounts and access.} Register, sign in and manage access to workflows and integration credentials.
+  \item \textbf{Workflow design.} Create, edit, save, activate and delete workflows. Validate node settings and connections before execution.
+  \item \textbf{Execution.} Start a run manually or through a webhook. Pass results to dependent nodes and run independent steps concurrently within configured limits.
+  \item \textbf{Node types.} Send HTTP requests, evaluate conditions, transform data and invoke AI models with explicitly permitted tools.
+  \item \textbf{Monitoring.} Inspect run history, node status, outputs and errors while protecting sensitive values.
+\end{itemize}
+
+\subsection{Out-of-Scope Features}
+
+The initial release excludes the following capabilities.
+
+\begin{itemize}
+  \item Enterprise billing and subscription management.
+  \item Multi-region deployment and automatic global failover.
+  \item A marketplace containing hundreds of third-party integrations.
+  \item Guaranteed exactly-once execution for arbitrary external side effects.
+  \item Unrestricted autonomous access to user accounts or external systems.
+  \item Training or hosting large language models locally.
+  \item Advanced organization-wide administration and complex team collaboration.
+\end{itemize}
+
+\section{Definitions, Acronyms, and Abbreviations}
+
+{\small
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wash}
+\textbf{Term} & \textbf{Definition}\\
+\hline
+Workflow & A saved automation definition consisting of nodes and directed connections.\\
+\hline
+Node & A unit of work or operation within a workflow.\\
+\hline
+Edge & A directed connection that represents a dependency or data-flow relationship between nodes.\\
+\hline
+Trigger & An event or action that starts a workflow execution.\\
+\hline
+Execution & One running or completed instance of a workflow.\\
+\hline
+Node Execution & The recorded attempt to execute one node during a workflow execution.\\
+\hline
+DAG & A directed acyclic graph has no path that leads from a node back to itself.\\
+\hline
+AI Agent & An AI-enabled component that processes inputs and may invoke explicitly configured tools.\\
+\hline
+Worker & A background process that retrieves and processes execution jobs.\\
+\hline
+API & Application Programming Interface.\\
+\hline
+LLM & Large Language Model.\\
+\hline
+SRS & Software Requirements Specification.\\
+\hline
+\end{tabularx}
+}
+
+\section{How to Use This Specification}
+Chapters 2 and 3 describe the architecture and interfaces. Chapters 4 through 6 specify functionality, data and quality requirements. Chapter 7 illustrates execution paths, including failures. Chapter 8 identifies delivery risks. Chapter 9 links each group of numbered requirements to verification methods. Chapter 10 separates future options from the current scope.
+
+\chapter{Overall Description}
+
+\section{Product Perspective}
+
+The browser sends workflow definitions and run requests to the backend API. The API checks ownership, saves the workflow version and queues the job. A worker loads that version and runs each node when its dependencies are satisfied. The user can then inspect the recorded results in the browser.
+
+\subsection{High-Level System Context}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners,thick,align=center,
+    minimum width=3cm,minimum height=1cm,fill=wash},
+  arr/.style={-{Stealth[length=2.5mm]},thick},
+  node distance=1.1cm and 1.2cm
+]
+\node[box,fill=blue!10] (user) {Platform User};
+\node[box,below=of user] (frontend) {Frontend\\Workflow Editor};
+\node[box,below=of frontend] (api) {NestJS Backend API};
+\node[box,below left=of api] (db) {PostgreSQL};
+\node[box,below right=of api] (queue) {Redis / BullMQ};
+\node[box,below=2.1cm of api] (worker) {Worker Service};
+\node[box,below=of worker] (engine) {Workflow Execution Engine};
+\node[box,below left=of engine] (nodes) {Node Executors};
+\node[box,below right=of engine] (agents) {AI Agent Module};
+\draw[arr] (user)--(frontend);
+\draw[arr] (frontend)--(api);
+\draw[arr] (api)--(db);
+\draw[arr] (api)--(queue);
+\draw[arr] (queue)--(worker);
+\draw[arr] (worker)--(engine);
+\draw[arr] (engine)--(nodes);
+\draw[arr] (engine)--(agents);
+\end{tikzpicture}
+\caption{High-Level System Context}
+\end{figure}
+
+\section{System Design and Application Architecture}
+
+PostgreSQL stores workflow definitions and execution records. Redis and BullMQ coordinate job delivery between the API and the worker. This separation lets the worker process long-running tasks independently of browser requests.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small\sffamily,
+ tier/.style={draw=line,fill=wash,minimum height=1.65cm,minimum width=11cm,align=center},
+ link/.style={-{Stealth},draw=accent,thick}]
+\foreach \y/\label/\titletext/\detail in {
+0/Presentation/Next.js web application/{Workflow editor, dashboard and execution history},
+-2.45/Application/NestJS REST API/{Access control, workflow versions, credentials and run requests},
+-4.9/Execution/BullMQ and Redis/{Worker service, workflow engine, node executors and AI module},
+-7.35/Services/Storage and external services/{PostgreSQL via Prisma, AI providers and third-party APIs}}{
+\node[anchor=east,text=accent,font=\small\sffamily\bfseries] at (-5.7,\y) {\label};
+\node[tier] at (0,\y) {\textbf{\titletext}\\[3pt]\detail};
+}
+\foreach \y in {0,-2.45,-4.9}{\draw[link] (0,\y-.83) -- (0,\y-1.61);}
+\end{tikzpicture}%
+}
+
+\caption{Application Architecture (Layered View)}
+\end{figure}
+
+\subsection{Component Responsibilities}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{11.1cm}|}
+\hline
+\rowcolor{wash}
+\textbf{Component} & \textbf{Responsibility}\\
+\hline
+\endhead
+Next.js Web App & Displays the editor, sign-in screens and run history.\\
+\hline
+NestJS REST API & Handles requests for workflows, credentials and runs.\\
+\hline
+Access control & Checks credentials, session tokens and resource ownership.\\
+\hline
+Version service & Tracks definitions, versions, validation and activation.\\
+\hline
+Execution Service & Creates execution records and enqueues jobs for asynchronous processing.\\
+\hline
+Redis + BullMQ & Queues jobs and manages retry delays.\\
+\hline
+Worker Service & Consumes queued jobs and invokes the workflow engine.\\
+\hline
+Workflow Engine & Checks the graph, schedules nodes and records progress.\\
+\hline
+Node Executors & Process triggers, HTTP calls, conditions and transformations.\\
+\hline
+AI Agent Module & Calls the selected model and permitted tools.\\
+\hline
+PostgreSQL & Stores accounts, workflows, credentials and run records.\\
+\hline
+External services & Send webhook events and respond to API calls.\\
+\hline
+\end{longtable}
+
+\section{Workflow Lifecycle}
+\begin{enumerate}
+  \item The owner configures nodes and connections in the visual editor. The platform checks the graph before activation or execution.
+  \item A manual request or webhook starts a run. The API creates an execution record and queues the job.
+  \item The engine schedules eligible nodes and passes their outputs to dependent nodes. An AI node can call only its configured tools.
+  \item The worker records outcomes and errors. The owner can review the run and inspect individual steps.
+\end{enumerate}
+
+\section{Conceptual Class Diagram}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.1cm and 1.9cm]
+\node[classbox] (user) {\textbf{User}\\\rule{\linewidth}{0.3pt}\\+userId : UUID\\+name : String\\+email : String\\+passwordHash : String\\\rule{\linewidth}{0.3pt}\\+register()\\+login()};
+\node[classbox,right=of user] (workflow) {\textbf{Workflow}\\\rule{\linewidth}{0.3pt}\\+workflowId : UUID\\+name : String\\+status : String\\+isActive : Boolean\\\rule{\linewidth}{0.3pt}\\+save()\\+activate()};
+\node[classbox,right=of workflow] (version) {\textbf{WorkflowVersion}\\\rule{\linewidth}{0.3pt}\\+versionId : UUID\\+versionNo : Int\\+definitionJson : JSON\\+createdAt : Date\\\rule{\linewidth}{0.3pt}\\+validate()};
+\node[classbox,right=of version] (node) {\textbf{Node}\\\rule{\linewidth}{0.3pt}\\+nodeId : String\\+type : String\\+config : JSON\\+position : JSON\\\rule{\linewidth}{0.3pt}\\+validateConfig()};
+
+\node[classbox,below=1.3cm of user] (cred) {\textbf{Credential}\\\rule{\linewidth}{0.3pt}\\+credentialId : UUID\\+name : String\\+encryptedData : Text\\\rule{\linewidth}{0.3pt}\\+encrypt()\\+revoke()};
+\node[classbox,right=of cred] (integration) {\textbf{Integration}\\\rule{\linewidth}{0.3pt}\\+integrationId : UUID\\+provider : String\\+authType : String\\+status : String\\\rule{\linewidth}{0.3pt}\\+getSchema()};
+\node[classbox,right=of integration] (execution) {\textbf{Execution}\\\rule{\linewidth}{0.3pt}\\+executionId : UUID\\+triggerType : String\\+status : String\\+startedAt : Date\\\rule{\linewidth}{0.3pt}\\+start()\\+complete()};
+\node[classbox,right=of execution] (nodeexec) {\textbf{NodeExecution}\\\rule{\linewidth}{0.3pt}\\+nodeExecId : UUID\\+nodeId : String\\+status : String\\+input/output : JSON\\\rule{\linewidth}{0.3pt}\\+run()\\+fail()};
+
+\draw[srsline] (user) -- node[above,font=\scriptsize]{1 owns *} (workflow);
+\draw[srsline] (workflow) -- node[above,font=\scriptsize]{1 has *} (version);
+\draw[srsline] (version) -- node[above,font=\scriptsize]{contains *} (node);
+\draw[srsline] (user) -- node[left,font=\scriptsize]{1 has *} (cred);
+\draw[srsline] (integration) -- node[above,font=\scriptsize]{1 to *} (cred);
+\draw[srsline] (version.south) -- ++(0,-0.45) -| node[pos=0.25,right,font=\scriptsize]{1 runs *} (execution.north);
+\draw[srsline] (execution) -- node[above,font=\scriptsize]{1 has *} (nodeexec);
+\draw[srsline] (user.south east) -- node[pos=0.5,below,sloped,font=\scriptsize]{configures} (integration.north west);
+\end{tikzpicture}%
+}
+\caption{Conceptual Domain Class Diagram}
+\end{figure}
+
+\section{User Classes and Characteristics}
+
+\subsection{Registered User}
+
+Registered users create and run workflows, configure nodes, manage their credentials and review execution history.
+
+\subsection{Project Administrator}
+Project administrators configure and maintain the prototype. A dedicated console for managing multiple tenants is outside the initial scope.
+
+\subsection{External Service}
+An external service can trigger a workflow through a webhook or respond to a request from an integration or HTTP node.
+
+\section{Operating Environment}
+
+The prototype targets the following environment.
+
+\begin{itemize}
+  \item Client: Modern desktop web browsers.
+  \item Frontend: React or Next.js with a graph-based workflow editor.
+  \item Backend: Node.js runtime with NestJS and TypeScript.
+  \item Database: PostgreSQL.
+  \item Queue and temporary coordination: Redis with BullMQ.
+  \item Execution: Separate Node.js worker process.
+  \item Deployment: Docker-based local or cloud environment.
+  \item AI: External LLM provider APIs accessed through configured credentials.
+\end{itemize}
+
+\section{Design and Implementation Constraints}
+
+\begin{enumerate}
+  \item The primary application and workflow engine will be implemented using TypeScript.
+  \item The backend API will use NestJS.
+  \item PostgreSQL will be the primary persistent relational database.
+  \item Redis and BullMQ will be used for asynchronous job processing.
+  \item The frontend will provide a visual node-based editor.
+  \item AI provider access will depend on valid provider credentials, network connectivity, and provider availability.
+  \item The initial system will be developed within the time and resource limits of a final-year academic project.
+\end{enumerate}
+
+\section{User Documentation}
+
+The project should include the following documentation.
+
+\begin{itemize}
+  \item A brief user guide for creating and executing workflows.
+  \item Instructions for configuring supported node types.
+  \item Instructions for configuring AI provider credentials.
+  \item A description of execution statuses and common errors.
+\end{itemize}
+
+%===============================================================
+% CHAPTER 3
+%===============================================================
+\chapter{External Interface Requirements}
+
+\section{User Interface Requirements}
+
+\subsection{Authentication Interface}
+
+The system shall provide registration and login screens. Forms shall display validation messages when required fields are missing or invalid.
+
+\subsection{Workflow Dashboard}
+
+The dashboard shall display the workflows owned by the authenticated user. Each workflow entry shall provide its name, status, last update information, and available management actions.
+
+\subsection{Workflow Editor}
+
+The editor shall include the following controls and views.
+
+\begin{itemize}
+  \item A canvas on which nodes can be placed and connected.
+  \item A node palette organized by category.
+  \item A configuration panel for the selected node.
+  \item Controls to save, validate, activate, deactivate, and execute a workflow.
+  \item Visible validation feedback for invalid connections or configurations.
+\end{itemize}
+
+\subsection{Execution Monitoring Interface}
+
+The monitoring interface shall display the workflow execution status and the status of its individual nodes. Users shall be able to inspect available node inputs, outputs, and error details subject to access permissions and sensitive-data masking rules.
+
+\section{Hardware Interfaces}
+
+The prototype runs on a standard computer or server that supports Node.js, PostgreSQL and Redis. It requires no specialized hardware.
+
+\clearpage
+\section{Software Interfaces}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{7.3cm}|}
+\hline
+\rowcolor{wash}
+\textbf{Interface} & \textbf{Technology} & \textbf{Purpose}\\
+\hline
+\endhead
+Frontend to Backend & HTTP / REST API & Authentication, workflow management, validation, and execution requests.\\
+\hline
+Backend to Database & Database driver / ORM & Persistent storage and retrieval of application records.\\
+\hline
+Backend to Queue & Redis / BullMQ & Submission and management of asynchronous execution jobs.\\
+\hline
+Worker to Queue & BullMQ worker & Retrieval and processing of execution jobs.\\
+\hline
+Worker to Database & Database driver / ORM & Loading workflow versions and persisting execution state.\\
+\hline
+AI Module to Provider & HTTPS API & Model requests and responses.\\
+\hline
+Node Executor to External Service & HTTPS API / Webhook & Communication with configured third-party services.\\
+\hline
+\end{longtable}
+
+\section{Communication Interfaces}
+
+\begin{itemize}
+  \item Client-server communication shall use HTTPS in production deployments.
+  \item Backend APIs shall exchange structured JSON data unless a specific integration requires another format.
+  \item Webhook endpoints shall accept only supported HTTP methods and validated request payloads.
+  \item External API requests shall use configured authentication mechanisms and enforce timeouts.
+  \item Secrets and authentication tokens shall not be transmitted in URL query parameters unless a third-party protocol explicitly requires it and an approved secure handling method is used.
+\end{itemize}
+
+%===============================================================
+% CHAPTER 4
+%===============================================================
+\chapter{Functional Requirements}
+\renewcommand{\arraystretch}{1.18}
+
+\section{Requirement Priority}
+
+Each row identifies a requirement and its verification method. \textbf{Must} (shall) identifies a condition for acceptance. \textbf{Should} (should) identifies a target for the prototype. \textbf{Could} (may) identifies an optional feature.
+
+\section{User Authentication and Authorization}
+
+\begin{longtable}{|>{\centering\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{8.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\hline
+\rowcolor{wash}
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Verification}\\
+\hline
+\endhead
+FR-001 & The system shall register users who provide valid account details, including a unique email address. & Must & Test\\
+\hline
+FR-002 & The system shall sign in a registered user who supplies valid credentials. & Must & Test\\
+\hline
+FR-003 & The system shall reject invalid credentials. & Must & Test\\
+\hline
+FR-004 & The system shall reject unauthenticated requests for protected resources. & Must & Test\\
+\hline
+FR-005 & The backend shall reject unauthorized access to workflows and credentials. & Must & Test\\
+\hline
+FR-006 & The system should allow a user to terminate their authenticated session. & Should & Test\\
+\hline
+\end{longtable}
+
+\section{Workflow Management}
+
+\begin{longtable}{|>{\centering\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{8.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\hline
+\rowcolor{wash}
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Verification}\\
+\hline
+\endhead
+FR-007 & The system shall allow an authenticated user to create a workflow. & Must & Test\\
+\hline
+FR-008 & The system shall allow a user to provide and update workflow metadata, including its name and description. & Must & Test\\
+\hline
+FR-009 & The system shall save a workflow definition containing its nodes, edges, and configuration. & Must & Test\\
+\hline
+FR-010 & The system shall allow a user to retrieve and edit an existing workflow they own. & Must & Test\\
+\hline
+FR-011 & The system shall allow a user to delete a workflow they own, subject to execution-history retention rules. & Must & Test\\
+\hline
+FR-012 & The system should let owners activate and deactivate their workflows. & Should & Test\\
+\hline
+FR-013 & The system should maintain numbered workflow versions when a saved definition is changed. & Should & Inspection\\
+\hline
+\end{longtable}
+
+\section{Visual Workflow Construction}
+
+\begin{longtable}{|>{\centering\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{8.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\hline
+\rowcolor{wash}
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Verification}\\
+\hline
+\endhead
+FR-014 & The system shall display a visual canvas for constructing workflows. & Must & Demonstration\\
+\hline
+FR-015 & Users shall be able to add supported nodes to the canvas. & Must & Test\\
+\hline
+FR-016 & The system shall allow users to connect compatible nodes using directed edges. & Must & Test\\
+\hline
+FR-017 & Users shall be able to configure each supported node. & Must & Test\\
+\hline
+FR-018 & Users shall be able to remove nodes and connections. & Must & Test\\
+\hline
+FR-019 & The system shall serialize the visual workflow into a structured graph definition. & Must & Test\\
+\hline
+FR-020 & The system shall validate required node configuration and connection references before execution. & Must & Test\\
+\hline
+FR-021 & The engine shall detect cycles during graph validation. & Must & Test\\
+\hline
+FR-022 & The system should display validation errors in a way that identifies the affected node or connection. & Should & Demonstration\\
+\hline
+\end{longtable}
+
+\section{Workflow Triggers}
+
+\begin{longtable}{|>{\centering\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{8.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\hline
+\rowcolor{wash}
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Verification}\\
+\hline
+\endhead
+FR-023 & The system shall allow a user to start a workflow manually. & Must & Test\\
+\hline
+FR-024 & The system should provide a webhook trigger for supported workflows. & Should & Test\\
+\hline
+FR-025 & The system should validate incoming webhook requests according to the configured endpoint and security rules. & Should & Test\\
+\hline
+FR-026 & The system shall create a distinct execution record for each accepted trigger event. & Must & Test\\
+\hline
+\end{longtable}
+
+\section{Workflow Execution Engine}
+
+\begin{longtable}{|>{\centering\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{8.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\hline
+\rowcolor{wash}
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Verification}\\
+\hline
+\endhead
+FR-027 & The engine shall load the workflow version associated with an execution request. & Must & Test\\
+\hline
+FR-028 & The engine shall construct an execution graph from the workflow definition. & Must & Test\\
+\hline
+FR-029 & The engine shall identify node dependencies before scheduling dependent operations. & Must & Test\\
+\hline
+FR-030 & The engine shall execute a node only when its required dependencies have reached an eligible terminal state as defined by the workflow policy. & Must & Test\\
+\hline
+FR-031 & The engine shall make successful upstream node outputs available to dependent nodes. & Must & Test\\
+\hline
+FR-032 & The engine should run independent, eligible nodes in parallel within the configured limit. & Should & Test\\
+\hline
+FR-033 & The engine shall track pending, ready, running, completed and failed states for each node. & Must & Test\\
+\hline
+FR-034 & The engine shall reject invalid state transitions. & Must & Test\\
+\hline
+FR-035 & The engine shall apply each failed node's configured failure policy. & Must & Test\\
+\hline
+FR-036 & The engine should support configurable retry limits and retry delays for eligible node failures. & Should & Test\\
+\hline
+FR-037 & The engine shall record the final status of each run. & Must & Test\\
+\hline
+\end{longtable}
+
+\section{Built-in Node Executors}
+
+\begin{longtable}{|>{\centering\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{8.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\hline
+\rowcolor{wash}
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Verification}\\
+\hline
+\endhead
+FR-038 & The system shall provide an HTTP request node for configured outbound API calls. & Must & Test\\
+\hline
+FR-039 & The system shall provide a conditional node for evaluating supported expressions. & Must & Test\\
+\hline
+FR-040 & The transformation node shall map and transform input fields as configured. & Must & Test\\
+\hline
+FR-041 & The system shall define input and output contracts for each built-in node type. & Must & Inspection\\
+\hline
+FR-042 & The system shall report node configuration and execution errors in the node execution record. & Must & Test\\
+\hline
+\end{longtable}
+
+\section{AI Agent Integration}
+
+\begin{longtable}{|>{\centering\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{8.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\hline
+\rowcolor{wash}
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Verification}\\
+\hline
+\endhead
+FR-043 & Users shall be able to select a supported model provider for an AI agent node. & Must & Test\\
+\hline
+FR-044 & The AI agent node shall receive input data from the workflow execution context. & Must & Test\\
+\hline
+FR-045 & The AI agent node shall use configured instructions and model settings when processing a request. & Must & Test\\
+\hline
+FR-046 & The AI agent node shall invoke only tools explicitly made available to that node. & Must & Test\\
+\hline
+FR-047 & The AI agent node shall return its result or a structured failure to the workflow engine. & Must & Test\\
+\hline
+FR-048 & The workflow engine shall make a successful AI agent result available to eligible downstream nodes. & Must & Test\\
+\hline
+FR-049 & The system shall apply timeout and error-handling policies to AI provider requests. & Must & Test\\
+\hline
+FR-050 & The system should support structured AI outputs where a node configuration specifies an output schema. & Should & Test\\
+\hline
+FR-051 & The system shall not expose provider API keys in workflow outputs, execution logs, or frontend responses. & Must & Inspection\\
+\hline
+\end{longtable}
+
+\clearpage
+\section{Integrations and Credentials}
+
+\begin{longtable}{|>{\centering\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{8.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\hline
+\rowcolor{wash}
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Verification}\\
+\hline
+\endhead
+FR-052 & The system should maintain a catalog of integrations supported by the implementation. & Should & Inspection\\
+\hline
+FR-053 & The system shall allow a user to configure credentials for supported integrations. & Must & Test\\
+\hline
+FR-054 & The system shall associate stored credentials with their owner and integration type. & Must & Test\\
+\hline
+FR-055 & The system shall protect stored credential values using encryption or an equivalent secure secret-management mechanism. & Must & Inspection\\
+\hline
+FR-056 & The system should allow authorized users to update or revoke their configured credentials. & Should & Test\\
+\hline
+FR-057 & The system shall validate external API responses and handle unsuccessful responses according to node policies. & Must & Test\\
+\hline
+\end{longtable}
+
+\section{Execution Monitoring and Logs}
+
+\begin{longtable}{|>{\centering\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{8.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\hline
+\rowcolor{wash}
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Verification}\\
+\hline
+\endhead
+FR-058 & The system shall display workflow execution history to the workflow owner. & Must & Test\\
+\hline
+FR-059 & The monitoring view shall update the displayed status as the run progresses. & Must & Demonstration\\
+\hline
+FR-060 & The system shall store node-level execution status and timestamps. & Must & Test\\
+\hline
+FR-061 & The system shall store diagnostic information for failed node executions. & Must & Test\\
+\hline
+FR-062 & The system should allow users to inspect node inputs and outputs when available and authorized. & Should & Test\\
+\hline
+FR-063 & The system shall mask secrets and sensitive values in displayed logs. & Must & Inspection\\
+\hline
+FR-064 & The system may allow a user to filter execution history by workflow and status. & Could & Test\\
+\hline
+\end{longtable}
+
+%===============================================================
+% CHAPTER 5
+%===============================================================
+
+\chapter{Data Requirements}
+\renewcommand{\arraystretch}{1.28}
+
+\section{Data Entities}
+
+Each execution points to the saved version it ran. Each node attempt belongs to one execution. The proposed schema uses PK for primary keys, FK for foreign keys and UQ for unique fields.
+
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wash}\textbf{Entity} & \textbf{Proposed fields and constraints}\\
+\hline
+\textbf{Users} & user\_id (PK), name, email (UQ), password\_hash, created\_at, updated\_at\\
+\hline
+\textbf{Workflows} & workflow\_id (PK), user\_id (FK), name, description, status, created\_at, updated\_at, is\_active\\
+\hline
+\textbf{WorkflowVersions} & version\_id (PK), workflow\_id (FK), version\_number, definition (JSON), created\_at\\
+\hline
+\textbf{Executions} & execution\_id (PK), version\_id (FK), trigger\_type, status, started\_at, finished\_at, error\_summary\\
+\hline
+\textbf{NodeExecutions} & node\_execution\_id (PK), execution\_id (FK), node\_id, attempt\_number, status, input\_data, output\_data, error\_details, started\_at, finished\_at\\
+\hline
+\textbf{Integrations} & integration\_id (PK), name, provider, description, status, auth\_type\\
+\hline
+\textbf{Credentials} & credential\_id (PK), user\_id (FK), integration\_id (FK), encrypted\_data, created\_at, updated\_at, name\\
+\hline
+\end{tabularx}
+
+\section{Entity Relationship Diagram}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.3cm and 1.5cm]
+% Top row
+\node[entity] (users) {\textbf{Users}\\\rule{\linewidth}{0.3pt}\\\underline{user\_id} (PK)\\name\\email (UQ)\\password\_hash\\created\_at};
+\node[entity,right=of users] (workflows) {\textbf{Workflows}\\\rule{\linewidth}{0.3pt}\\\underline{workflow\_id} (PK)\\user\_id (FK)\\name\\status\\is\_active};
+\node[entity,right=of workflows] (versions) {\textbf{WorkflowVersions}\\\rule{\linewidth}{0.3pt}\\\underline{version\_id} (PK)\\workflow\_id (FK)\\version\_number\\definition (JSON)\\created\_at};
+\node[entity,right=of versions] (executions) {\textbf{Executions}\\\rule{\linewidth}{0.3pt}\\\underline{execution\_id} (PK)\\version\_id (FK)\\trigger\_type\\status\\started/finished\_at};
+
+% Bottom row
+\node[entity,below=1.6cm of users] (integrations) {\textbf{Integrations}\\\rule{\linewidth}{0.3pt}\\\underline{integration\_id} (PK)\\name\\provider\\auth\_type\\status};
+\node[entity,below=1.6cm of workflows] (creds) {\textbf{Credentials}\\\rule{\linewidth}{0.3pt}\\\underline{credential\_id} (PK)\\user\_id (FK)\\integration\_id (FK)\\name\\encrypted\_data};
+\node[entity,below=1.6cm of executions] (nodeexec) {\textbf{NodeExecutions}\\\rule{\linewidth}{0.3pt}\\\underline{node\_execution\_id} (PK)\\execution\_id (FK)\\node\_id\\status\\attempt\_number};
+
+% Relationships (top row)
+\draw[srsline] (users) -- node[above,font=\scriptsize]{1 : N} node[below,font=\scriptsize]{owns} (workflows);
+\draw[srsline] (workflows) -- node[above,font=\scriptsize]{1 : N} node[below,font=\scriptsize]{has} (versions);
+\draw[srsline] (versions) -- node[above,font=\scriptsize]{1 : N} node[below,font=\scriptsize]{runs} (executions);
+
+% Vertical / bottom relationships
+\draw[srsline] (users.south east) -- node[pos=0.55,above,sloped,font=\scriptsize]{1 : N owns} (creds.north west);
+\draw[srsline] (integrations) -- node[above,font=\scriptsize]{1 : N} node[below,font=\scriptsize]{used by} (creds);
+\draw[srsline] (executions) -- node[right,font=\scriptsize]{1 : N} node[left,font=\scriptsize]{has} (nodeexec);
+\end{tikzpicture}%
+}
+\caption{Entity Relationship Diagram (core entities and cardinalities)}
+\end{figure}
+\section{Data Validation}
+
+\begin{enumerate}
+  \item Every primary key shall uniquely identify its record.
+  \item Foreign-key relationships shall be enforced where applicable.
+  \item User email addresses shall be unique.
+  \item Workflow definitions shall be validated before execution.
+  \item Node identifiers within a workflow definition shall be unique.
+  \item Edges shall reference existing nodes in the same workflow definition.
+  \item Node configuration shall satisfy the schema defined for its node type.
+  \item Execution and node status values shall be restricted to defined states.
+\end{enumerate}
+
+\section{Data Retention and Deletion}
+
+Deleting a workflow shall preserve all audit and execution records covered by the retention policy. The team will define the retention period during implementation based on storage capacity and academic requirements.
+
+Credentials shall be revocable by their owner. When a credential is deleted or revoked, future executions shall not be able to use it.
+
+\section{Data Backup}
+
+For the prototype deployment, database backup may be performed using PostgreSQL backup utilities. Backup and restoration procedures should be documented and tested before final deployment.
+
+%===============================================================
+% CHAPTER 6
+%===============================================================
+\chapter{Non-Functional Requirements}
+\renewcommand{\arraystretch}{1.12}
+
+\section{Performance Requirements}
+
+\begin{longtable}{|>{\centering\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{8.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\hline
+\rowcolor{wash}
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Verification}\\
+\hline
+\endhead
+NFR-001 & Under normal test load, at least 95\% of API requests unrelated to execution should complete within 2 seconds, excluding external provider latency. & Should & Performance Test\\
+\hline
+NFR-002 & The API shall acknowledge a queued request without waiting for the workflow to finish. & Must & Test\\
+\hline
+NFR-003 & The execution engine should support concurrent execution of independent nodes within a configurable concurrency limit. & Should & Performance Test\\
+\hline
+NFR-004 & The system shall enforce configurable timeouts for external API and AI provider requests. & Must & Test\\
+\hline
+\end{longtable}
+
+\section{Reliability Requirements}
+
+\begin{longtable}{|>{\centering\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{8.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\hline
+\rowcolor{wash}
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Verification}\\
+\hline
+\endhead
+NFR-005 & The system shall retain the last recorded execution state after a worker stops. & Must & Recovery Test\\
+\hline
+NFR-006 & Each failure record shall identify the affected run or node and describe the error. & Must & Test\\
+\hline
+NFR-007 & The system shall prevent invalid node state transitions. & Must & Test\\
+\hline
+NFR-008 & The system should support retry policies for eligible transient failures. & Should & Test\\
+\hline
+NFR-009 & The system shall not automatically repeat non-idempotent external side effects unless the configured retry policy explicitly permits it. & Must & Inspection / Test\\
+\hline
+\end{longtable}
+
+\section{Security Requirements}
+
+\begin{longtable}{|>{\centering\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}p{8.2cm}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\hline
+\rowcolor{wash}
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Verification}\\
+\hline
+\endhead
+NFR-010 & Production client-server communication shall use HTTPS. & Must & Inspection\\
+\hline
+NFR-011 & Passwords shall be stored using a suitable one-way password hashing algorithm and shall never be stored as plaintext. & Must & Inspection\\
+\hline
+NFR-012 & Access to workflows, executions, and credentials shall be checked on the backend. & Must & Security Test\\
+\hline
+NFR-013 & Integration credentials and provider API keys shall be encrypted at rest or stored in a dedicated secret manager. & Must & Inspection\\
+\hline
+NFR-014 & Secrets shall be excluded from ordinary application logs and user-visible execution output. & Must & Inspection\\
+\hline
+NFR-015 & The system shall validate and constrain webhook inputs and external request configuration. & Must & Security Test\\
+\hline
+NFR-016 & AI agent tool access shall be restricted to tools explicitly configured for the agent node. & Must & Security Test\\
+\hline
+\end{longtable}
+
+\section{Scalability Requirements}
+
+\begin{itemize}
+  \item The worker service should support running multiple worker instances.
+  \item Execution concurrency should be configurable.
+  \item The API service and worker service should be deployable independently.
+  \item The system should avoid relying on in-memory application state as the only source of truth for persistent executions.
+\end{itemize}
+
+\section{Usability Requirements}
+
+\begin{itemize}
+  \item The workflow editor shall provide clear visual identification of nodes and their connections.
+  \item Required node configuration fields shall be clearly indicated.
+  \item Validation errors shall identify the relevant node or workflow issue.
+  \item Execution states shall use consistent labels and visual indicators.
+  \item The interface shall provide understandable feedback when a workflow is saved, started, completed, or failed.
+\end{itemize}
+
+\section{Maintainability and Extensibility}
+
+\begin{itemize}
+  \item The backend shall be organized into modules with defined responsibilities.
+  \item Node executors shall follow a common execution contract.
+  \item Adding a supported node type should not require rewriting the workflow scheduler.
+  \item AI provider integrations should be isolated behind a provider abstraction where practical.
+  \item The project shall include setup instructions and developer documentation.
+\end{itemize}
+
+\section{Portability}
+
+Developers should be able to start the application with the documented Node.js tools and Docker services. Deployment configuration shall work across developer workstations.
+
+%===============================================================
+% CHAPTER 7
+%===============================================================
+\chapter{Use Cases and System Workflows}
+\renewcommand{\arraystretch}{1.28}
+
+\section{Use-Case Actors}
+
+\begin{itemize}
+  \item \textbf{Registered User.} Creates, configures, executes, and monitors workflows.
+  \item \textbf{Webhook Client.} Sends an event to a configured webhook endpoint.
+  \item \textbf{External API.} Receives requests from an HTTP or integration node and returns a response.
+  \item \textbf{AI Provider.} Processes model requests submitted by an AI agent node.
+\end{itemize}
+
+\section{Use-Case Diagram}
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\small\sffamily,
+ role/.style={draw=accent,align=center,minimum width=2.7cm,minimum height=.9cm},
+ goal/.style={ellipse,draw=ink,fill=wash,align=center,font=\footnotesize\sffamily,minimum width=4cm,minimum height=.88cm}]
+\draw[line,thick] (-5.35,1.25) rectangle (5.35,-9.15);
+\node[font=\sffamily\bfseries,text=ink] at (0,.72) {AI Workflow Automation};
+\node[role] (owner) at (-7.6,-4) {Registered user};
+\foreach \i/\name in {0/Sign in or register,1/Create workflow,2/Design workflow,3/Manage credentials,4/Run workflow,5/Monitor execution,6/Review logs}{
+\node[goal] (g\i) at (-2.65,-1.4*\i) {\name};
+\draw[ink] (owner.east) -- (g\i.west);
+}
+\node[goal] (check) at (2.65,-2.8) {Validate workflow};
+\node[goal] (hook) at (2.65,-4.2) {Trigger by webhook};
+\node[goal] (agent) at (2.65,-6.3) {Run AI agent};
+\node[goal] (call) at (2.65,-8.4) {Call external API};
+\foreach \y/\nm/\id in {-4.2/Webhook client/hook,-6.3/AI provider/agent,-8.4/External API/call}{
+\node[role] (a\id) at (7.6,\y) {\nm};
+\draw[ink] (\id) -- (a\id);
+}
+\draw[->,dashed] (g2) -- (check);
+\draw[->] (hook.south west) -- (g4.north east);
+\draw[->,dashed] (g4.east) -- (agent.west);
+\draw[->,dashed] (g4.east) -- (call.west);
+\end{tikzpicture}}
+\caption{Actors and workflow operations}
+\end{figure}
+Solid lines connect actors to their actions. A webhook can also start a run. Dashed arrows show related operations, including optional calls to AI providers and external APIs.
+
+\clearpage
+
+\section{Use-Case Summary}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{8.6cm}|}
+\hline
+\rowcolor{wash}
+\textbf{Use Case ID} & \textbf{Name} & \textbf{Description}\\
+\hline
+\endhead
+UC-01 & Authenticate User & User registers or logs into the platform.\\
+\hline
+UC-02 & Create Workflow & User creates a new workflow.\\
+\hline
+UC-03 & Design Workflow & User adds, configures, and connects nodes.\\
+\hline
+UC-04 & Validate Workflow & System checks graph structure and node configuration.\\
+\hline
+UC-05 & Execute Workflow & User starts a workflow manually.\\
+\hline
+UC-06 & Trigger by Webhook & External client initiates an enabled webhook workflow.\\
+\hline
+UC-07 & Execute AI Agent Node & Engine invokes a configured AI agent operation.\\
+\hline
+UC-08 & Monitor Execution & User inspects workflow and node statuses.\\
+\hline
+UC-09 & Manage Credentials & User configures or revokes an integration credential.\\
+\hline
+\end{longtable}
+
+\section{Create and Design a Workflow}
+
+\textbf{Use case.} UC-02 / UC-03
+
+\textbf{Primary actor.} Registered User
+
+\textbf{Preconditions}
+\begin{itemize}
+  \item The user is authenticated.
+  \item The user has access to the workflow workspace.
+\end{itemize}
+
+\textbf{Main Flow}
+\begin{enumerate}
+  \item The user selects the option to create a workflow.
+  \item The system creates a new workflow record.
+  \item The system opens the visual editor.
+  \item The user adds nodes from the node palette.
+  \item The user connects nodes using directed edges.
+  \item The user configures the properties of each node.
+  \item The user saves the workflow.
+  \item The system validates and stores the workflow definition.
+  \item The system confirms that the workflow was saved.
+\end{enumerate}
+
+\textbf{Alternative Flow}
+\begin{itemize}
+  \item If required configuration is missing, the system identifies the affected node and displays a validation message.
+  \item If a connection references a missing node or violates graph rules, the system rejects the invalid workflow definition.
+\end{itemize}
+
+\textbf{Postconditions.} A valid workflow definition is stored and associated with its owner.
+
+\section{Execute a Workflow}
+
+\textbf{Use case.} UC-05
+
+\textbf{Primary actor.} Registered User
+
+\textbf{Preconditions}
+\begin{itemize}
+  \item The user is authenticated and owns the workflow.
+  \item The workflow has a valid saved version.
+  \item Required credentials are configured.
+\end{itemize}
+
+\textbf{Main Flow}
+\begin{enumerate}
+  \item The user selects the execute option.
+  \item The backend verifies ownership and workflow validity.
+  \item The backend creates an execution record referencing a specific workflow version.
+  \item The backend submits an execution job to the queue.
+  \item A worker retrieves the job.
+  \item The worker initializes the workflow execution engine.
+  \item The engine resolves dependencies and schedules eligible nodes.
+  \item Node executors and AI agent nodes process their assigned operations.
+  \item The engine records node results and updates execution state.
+  \item The system marks the execution as completed or failed according to the execution policy.
+  \item The user views the execution result.
+\end{enumerate}
+
+\textbf{Alternative Flow}
+\begin{itemize}
+  \item If validation fails, the execution is not queued and the user receives an error.
+  \item If a node fails, the engine applies its configured retry or failure policy.
+  \item If a worker stops, the last recorded state remains available. The recovery policy determines whether processing resumes automatically.
+\end{itemize}
+
+\textbf{Postconditions.} An execution record and corresponding node execution records are available for inspection.
+
+\clearpage
+\section{Execute an AI Agent Node}
+
+\textbf{Use case.} UC-07
+
+\textbf{Primary actor.} Workflow Execution Engine
+
+\textbf{Supporting actor.} AI Provider
+
+\textbf{Preconditions}
+\begin{itemize}
+  \item The AI agent node is valid and ready for execution.
+  \item A supported model provider is configured.
+  \item Required credentials are available.
+\end{itemize}
+
+\textbf{Main Flow}
+\begin{enumerate}
+  \item The engine provides the node with its resolved input data.
+  \item The AI module loads the node's instructions and model configuration.
+  \item The AI module invokes the configured provider.
+  \item If tools are configured, the agent may invoke only those permitted tools.
+  \item The agent produces a result.
+  \item The AI module validates the result against the expected output contract, where configured.
+  \item The result is returned to the workflow engine.
+  \item The engine records the node result and makes it available to dependent nodes.
+\end{enumerate}
+
+\textbf{Alternative Flow}
+\begin{itemize}
+  \item If the provider request times out or fails, the node returns a structured failure.
+  \item If the output does not satisfy a required schema, the node fails validation or follows its configured recovery policy.
+  \item If a tool call is not permitted, the system rejects that tool call.
+\end{itemize}
+
+\textbf{Postconditions.} The node is marked completed or failed, and its outcome is recorded.
+
+\clearpage
+\section{Activity Diagram}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.88\textwidth}{!}{%
+\begin{tikzpicture}[node distance=0.7cm, >=Stealth]
+\tikzstyle{startstop}=[circle,draw,thick,fill=gray!20,minimum size=6mm]
+\tikzstyle{process}=[rectangle,draw,thick,rounded corners,align=center,fill=wash,minimum width=4.8cm,minimum height=7mm,font=\scriptsize]
+\tikzstyle{decision}=[diamond,draw,thick,aspect=2.2,align=center,fill=gray!6,inner sep=1pt,font=\scriptsize]
+\tikzstyle{arrow}=[->,thick]
+\node[startstop] (start) {};
+\node[process,below=of start] (auth) {Authenticate user};
+\node[process,below=of auth] (create) {Create / open workflow};
+\node[process,below=of create] (config) {Configure nodes and connections};
+\node[process,below=of config] (validate) {Validate workflow};
+\node[decision,below=0.8cm of validate] (valid) {Valid?};
+\node[process,below=0.8cm of valid] (queue) {Queue execution request};
+\node[process,below=of queue] (worker) {Worker retrieves job};
+\node[process,below=of worker] (exec) {Execute ready nodes};
+\node[decision,below=0.8cm of exec] (done) {Run status?};
+\node[process,right=2.2cm of valid] (fix) {Show validation error};
+\node[process,right=2.2cm of done] (fail) {Record final failure};
+\node[process,below=0.8cm of done] (complete) {Mark execution completed};
+\node[startstop,below=of complete,double] (end) {};
+\draw[arrow] (start) -- (auth);
+\draw[arrow] (auth) -- (create);
+\draw[arrow] (create) -- (config);
+\draw[arrow] (config) -- (validate);
+\draw[arrow] (validate) -- (valid);
+\draw[arrow] (valid) -- node[left,font=\scriptsize]{Yes} (queue);
+\draw[arrow] (valid) -- node[above,font=\scriptsize]{No} (fix);
+\draw[arrow] (fix) |- (config);
+\draw[arrow] (queue) -- (worker);
+\draw[arrow] (worker) -- (exec);
+\draw[arrow] (exec) -- (done);
+\draw[arrow] (done) -- node[left,font=\scriptsize]{Completed} (complete);
+\draw[arrow] (done) -- node[above,font=\scriptsize]{Failed} (fail);
+\draw[arrow] (fail) |- (end);
+\draw[arrow] (done.west) -- ++(-1.2,0) |- node[pos=0.25,left,font=\scriptsize]{Next node} (exec.west);
+\draw[arrow] (complete) -- (end);
+\end{tikzpicture}%
+}
+\caption{Workflow creation and execution}
+\end{figure}
+
+\section{Node Execution and Retries}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[node distance=0.8cm, >=Stealth]
+\tikzstyle{startstop}=[circle,draw,thick,fill=gray!20,minimum size=6mm]
+\tikzstyle{process}=[rectangle,draw,thick,rounded corners,align=center,fill=wash,minimum width=4.2cm,minimum height=7mm,font=\scriptsize]
+\tikzstyle{decision}=[diamond,draw,thick,aspect=2.0,align=center,fill=gray!6,inner sep=1pt,font=\scriptsize]
+\tikzstyle{arrow}=[->,thick]
+\node[startstop] (s) {};
+\node[process,below=of s] (load) {Load node config and input};
+\node[decision,below=0.8cm of load] (type) {Node type?};
+\node[process,below left=1.0cm and 1.8cm of type] (http) {Call external API /\\integration action};
+\node[process,below=1.8cm of type] (ai) {Build prompt + tool context\\and call AI provider};
+\node[process,below right=1.0cm and 1.8cm of type] (util) {Execute utility/logic node};
+\node[process,below=3.4cm of type] (store) {Store node output and status};
+\node[decision,below=0.8cm of store] (ok) {Success?};
+\node[decision,left=4cm of ok] (retry) {Retry allowed?};
+\node[process,below=0.8cm of ok] (pass) {Pass output to next node};
+\node[startstop,below=of pass,double] (e) {};
+
+\draw[arrow] (s) -- (load);
+\draw[arrow] (load) -- (type);
+\draw[arrow] (type.west) -| node[pos=0.25,above,font=\scriptsize]{HTTP/Integration} (http.north);
+\draw[arrow] (type) -- node[right,font=\scriptsize]{AI Agent} (ai);
+\draw[arrow] (type.east) -| node[pos=0.25,above,font=\scriptsize]{Utility} (util.north);
+\draw[arrow] (http.south) |- (store.west);
+\draw[arrow] (ai) -- (store);
+\draw[arrow] (util.south) |- (store.east);
+\draw[arrow] (store) -- (ok);
+\draw[arrow] (ok) -- node[above,font=\scriptsize]{No} (retry);
+\draw[arrow] (retry.west) -- ++(-4.5,0) |- node[pos=.75,above,font=\scriptsize]{Yes, after delay} (load.west);
+\node[process,below=.8cm of retry] (failed) {Record node failure};
+\draw[arrow] (retry) -- node[left,font=\scriptsize]{No} (failed);
+\draw[arrow] (failed) |- (e);
+\draw[arrow] (ok) -- node[left,font=\scriptsize]{Yes} (pass);
+\draw[arrow] (pass) -- (e);
+\end{tikzpicture}%
+}
+\caption{Node execution and retry decisions}
+\end{figure}
+
+\section{Sequence Diagram}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, >=Stealth]
+% Lifelines
+\node[draw,thick,rounded corners,fill=wash,minimum width=1.8cm,minimum height=0.7cm] (u) {User};
+\node[draw,thick,rounded corners,fill=wash,minimum width=1.8cm,minimum height=0.7cm,right=1.2cm of u] (fe) {Frontend};
+\node[draw,thick,rounded corners,fill=wash,minimum width=1.8cm,minimum height=0.7cm,right=1.2cm of fe] (api) {Backend API};
+\node[draw,thick,rounded corners,fill=wash,minimum width=1.8cm,minimum height=0.7cm,right=1.2cm of api] (q) {Queue};
+\node[draw,thick,rounded corners,fill=wash,minimum width=1.8cm,minimum height=0.7cm,right=1.2cm of q] (w) {Worker/Engine};
+\node[draw,thick,rounded corners,fill=wash,minimum width=1.8cm,minimum height=0.7cm,right=1.2cm of w] (ext) {AI/External};
+
+% lifeline lines
+\foreach \n in {u,fe,api,q,w,ext} {\draw[dashed,thick] (\n.south) -- ++(0,-8.2);}
+
+% messages
+\draw[->,thick] ($(u.south)+(0,-0.7)$) -- node[above]{1. Run workflow} ($(fe.south)+(0,-0.7)$);
+\draw[->,thick] ($(fe.south)+(0,-1.4)$) -- node[above]{2. Submit run} ($(api.south)+(0,-1.4)$);
+\draw[->,thick] ($(api.south)+(0,-2.1)$) -- node[above right]{3. Validate and save} ($(api.south)+(0.8,-2.1)$) -- ($(api.south)+(0.8,-2.5)$) -- ($(api.south)+(0,-2.5)$);
+\draw[->,thick] ($(api.south)+(0,-3.1)$) -- node[above]{4. Enqueue job} ($(q.south)+(0,-3.1)$);
+\draw[->,thick] ($(q.south)+(0,-3.8)$) -- node[above]{5. Deliver job} ($(w.south)+(0,-3.8)$);
+\draw[->,thick] ($(w.south)+(0,-4.5)$) -- node[above]{6. Call API} ($(ext.south)+(0,-4.5)$);
+\draw[->,thick,dashed] ($(ext.south)+(0,-5.2)$) -- node[above]{7. Result} ($(w.south)+(0,-5.2)$);
+\draw[->,thick] ($(w.south)+(0,-5.9)$) -- node[above,fill=white]{8. Report status} ($(api.south)+(0,-5.9)$);
+\draw[->,thick,dashed] ($(api.south)+(0,-6.6)$) -- node[above]{9. Run status} ($(fe.south)+(0,-6.6)$);
+\draw[->,thick,dashed] ($(fe.south)+(0,-7.3)$) -- node[above]{10. Show result} ($(u.south)+(0,-7.3)$);
+\end{tikzpicture}%
+}
+\caption{Messages during a workflow run}
+\end{figure}
+
+\section{Execution State Model}
+
+A node starts in \textbf{PENDING}. Once its dependencies are satisfied, the engine marks it \textbf{READY}. A worker moves it to \textbf{RUNNING} when processing begins. A successful attempt ends in \textbf{COMPLETED}.
+
+If an attempt fails, the engine checks the retry policy. It records \textbf{RETRYING} when another attempt is scheduled and \textbf{FAILED} when no further attempt is allowed. The engine rejects transitions that violate the policy.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{wash}
+\textbf{State} & \textbf{Meaning}\\
+\hline
+PENDING & The node has not yet become eligible for execution.\\
+\hline
+READY & All required dependencies are satisfied and the node can be scheduled.\\
+\hline
+RUNNING & The node executor is currently processing the operation.\\
+\hline
+COMPLETED & The node operation completed successfully.\\
+\hline
+FAILED & The node operation failed and no further attempt is currently scheduled.\\
+\hline
+RETRYING & The system has scheduled another attempt according to the retry policy.\\
+\hline
+SKIPPED & The node was intentionally not executed due to workflow control flow or policy.\\
+\hline
+CANCELLED & The execution was cancelled according to the supported cancellation policy.\\
+\hline
+\end{tabularx}
+\caption{Proposed Node Execution States}
+\end{table}
+
+%===============================================================
+% CHAPTER 8
+%===============================================================
+\chapter{Assumptions, Dependencies, and Constraints}
+
+\section{Assumptions}
+
+\begin{enumerate}
+  \item Users have access to a modern web browser and an internet or local network connection.
+  \item The deployment environment can run the required Node.js, PostgreSQL, and Redis services.
+  \item AI provider credentials will be supplied by the user or project developer when AI functionality is tested.
+  \item External services expose APIs or webhook mechanisms that can be used by supported integrations.
+  \item Users configure workflows with valid node settings and appropriate permissions.
+\end{enumerate}
+
+\section{Dependencies}
+
+\begin{itemize}
+  \item Node.js runtime and TypeScript tooling.
+  \item NestJS backend framework.
+  \item React or Next.js frontend framework.
+  \item React Flow or an equivalent graph editor.
+  \item PostgreSQL database.
+  \item Redis and BullMQ.
+  \item AI model provider APIs for AI agent functionality.
+  \item Docker for repeatable local development and deployment.
+\end{itemize}
+
+\section{Constraints}
+
+\begin{itemize}
+  \item The project is developed by a student team within an academic schedule.
+  \item The initial release will contain a limited set of integrations and node types.
+  \item AI execution may incur provider costs and is dependent on provider availability.
+  \item External API rate limits and network failures may affect workflow execution.
+  \item The platform must not assume that retrying an external operation is always safe.
+  \item The team will prioritize reliable execution when deciding which integrations to deliver.
+\end{itemize}
+
+\clearpage
+\section{Risks and Mitigation}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{4.5cm}|>{\raggedright\arraybackslash}p{6.6cm}|}
+\hline
+\rowcolor{wash}
+\textbf{Risk} & \textbf{Potential Impact} & \textbf{Mitigation}\\
+\hline
+\endhead
+Graph scheduling defects & Nodes may run in an invalid order or receive incomplete data. & Validate graphs and test dependency resolution, branching, and concurrency.\\
+\hline
+Worker interruption & Executions may be interrupted during processing. & Persist state, use queue retry policies, and define recovery behavior.\\
+\hline
+AI provider failure & AI nodes may fail or return invalid output. & Apply timeouts, structured output validation, and controlled retries.\\
+\hline
+External side effects & Retried operations may create duplicate actions. & Use idempotency keys where supported and avoid unsafe automatic retries.\\
+\hline
+Credential exposure & Third-party accounts may be compromised. & Encrypt credentials, restrict access, and mask logs.\\
+\hline
+Scope expansion & Project may not be completed on time. & Prioritize Must requirements and defer Could requirements.\\
+\hline
+\end{longtable}
+
+%===============================================================
+% CHAPTER 9
+%===============================================================
+\chapter{Acceptance Criteria and Traceability}
+
+\section{System Acceptance Criteria}
+
+Acceptance requires evidence for all \textbf{Must} requirements. Use the following scenarios to review the prototype and record the results of lower-priority features separately.
+
+\begin{enumerate}
+  \item A user can register, log in, and access only authorized resources.
+  \item A user can create, save, reopen, edit, and delete a workflow.
+  \item A user can add supported nodes and connect them in the visual editor.
+  \item The system rejects invalid node references and invalid graph structures.
+  \item A valid workflow can be manually executed through the worker service.
+  \item The engine executes dependent nodes only after their required inputs are available.
+  \item \textbf{Should.} Independent nodes can run concurrently within configured limits.
+  \item Outputs from completed nodes can be consumed by downstream nodes.
+  \item An AI agent node can receive workflow input, invoke an explicitly configured tool where applicable, and return a result.
+  \item A failure is recorded and can be inspected in execution monitoring.
+  \item Execution and node statuses are persisted.
+  \item Credentials are not exposed in ordinary logs or frontend responses.
+\end{enumerate}
+
+\clearpage
+\section{Requirement Traceability}
+
+Each row links an objective to the component under test. The individual requirement tables specify the verification method for each ID.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{2.8cm}|}
+\hline
+\rowcolor{wash}
+\textbf{Objective} & \textbf{Related Requirements} & \textbf{System Component} & \textbf{Verification}\\
+\hline
+\endhead
+Account access & FR-001 to FR-006 & Backend API & Functional tests\\
+\hline
+Workflow triggers & FR-023 to FR-026 & API and queue & Trigger tests\\
+\hline
+Performance & NFR-001 to NFR-004 & API and engine & Timing and load tests\\
+\hline
+Visual workflow creation & FR-014 to FR-022 & Frontend Editor & Demonstration and testing\\
+\hline
+Workflow management & FR-007 to FR-013 & Backend API and Database & Functional testing\\
+\hline
+Reliable graph execution & FR-027 to FR-037 & Workflow Engine & Unit and integration testing\\
+\hline
+Built-in operations & FR-038 to FR-042 & Node Executors & Functional testing\\
+\hline
+AI agent integration & FR-043 to FR-051 & AI Agent Module & Integration testing\\
+\hline
+External integrations & FR-052 to FR-057 & Integration Module & Integration and security testing\\
+\hline
+Execution observability & FR-058 to FR-064 & Monitoring Module & Demonstration and testing\\
+\hline
+Security and reliability & NFR-005 to NFR-016 & Backend, Worker, Storage & Security and recovery testing\\
+\hline
+\end{longtable}
+
+\section{Verification Methods}
+
+For each check, record the requirement ID, expected outcome, observed result and supporting evidence.
+
+\begin{itemize}
+  \item \textbf{Test.} Execute a defined test case and compare actual behavior with expected behavior.
+  \item \textbf{Inspection.} Examine code, configuration, stored data, or documentation.
+  \item \textbf{Demonstration.} Show the feature operating in the deployed or development system.
+  \item \textbf{Performance Test.} Record the environment, request mix and concurrency before testing. Measure response times and check the 95th percentile against NFR-001.
+  \item \textbf{Recovery test.} Stop a worker during a run and check that the last recorded state remains available.
+  \item \textbf{Security test.} Attempt unauthorized access or unsafe input handling and verify that the system rejects it.
+\end{itemize}
+
+%===============================================================
+% CHAPTER 10
+%===============================================================
+\chapter{Future Enhancements}
+
+The team may evaluate these options after acceptance of the initial release.
+
+\begin{itemize}
+  \item Scheduled and recurring triggers.
+  \item Approval steps that pause a workflow until a reviewer responds.
+  \item Workflow templates and reusable sub-workflows.
+  \item Additional integrations and a node development SDK.
+  \item Advanced workflow version comparison and rollback.
+  \item Team collaboration and role-based workspace permissions.
+  \item More advanced execution recovery and observability.
+  \item AI-assisted workflow generation from natural-language descriptions.
+  \item Policy controls and approval requirements for sensitive AI tool calls.
+\end{itemize}
+
+%===============================================================
+% CONCLUSION
+%===============================================================
+\section{Change Control}
+When the team approves a scope change, it should record the decision in the revision history and update the affected requirements, use cases and acceptance tests together.
+
+\end{document}

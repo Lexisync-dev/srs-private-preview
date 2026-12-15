@@ -1,0 +1,513 @@
+\documentclass[a4paper,12pt,oneside]{report}
+
+%---------------------------------------------------------------
+% PAGE FORMAT
+%---------------------------------------------------------------
+\usepackage[a4paper,top=1in,bottom=1in,left=1.5in,right=1in,
+headheight=15pt,headsep=0.25in,footskip=0.4in]{geometry}
+
+%---------------------------------------------------------------
+% PACKAGES
+%---------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{pgfgantt}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
+
+%---------------------------------------------------------------
+% PROJECT INFORMATION
+%---------------------------------------------------------------
+\newcommand{\projectname}{AI Workflow Automation}
+\newcommand{\projecttitle}{AI Workflow Automation\\[4pt]\large An AI-Powered Workflow Automation Platform}
+\newcommand{\authorname}{JAWAD AHMAD}
+\newcommand{\authorreg}{LEF23EBSCS122}
+\newcommand{\coauthorname}{ZAEEM ISMAIL}
+\newcommand{\coauthorreg}{LEF23EBSCS136}
+\newcommand{\thirdauthorname}{HUZAIFA BUTT}
+\newcommand{\thirdauthorreg}{LEF23EBSCS130}
+\newcommand{\supervisorname}{Sheikh Ahmed}
+\newcommand{\projectid}{COMP4111}
+\newcommand{\submissiondate}{\today}
+
+%---------------------------------------------------------------
+% FORMATTING
+%---------------------------------------------------------------
+\linespread{1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\projectname}
+\fancyfoot[L]{Punjab College BS Campus}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\pagestyle{fancy}}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\titleformat{\section}{\normalfont\fontsize{14}{17}\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{14.5}\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+
+\makeatletter
+\renewcommand{\@makechapterhead}[1]{%
+    {\normalfont\fontsize{16}{19}\bfseries \thechapter\quad #1\par}
+    \vspace{8pt}
+}
+\renewcommand{\@makeschapterhead}[1]{%
+    {\normalfont\fontsize{16}{19}\bfseries #1\par}
+    \vspace{8pt}
+}
+\makeatother
+
+\numberwithin{equation}{chapter}
+\captionsetup{labelsep=colon,justification=centering,font=small}
+\hypersetup{hidelinks,pageanchor=false}
+
+%---------------------------------------------------------------
+% COMPACT DIAGRAM STYLES
+%---------------------------------------------------------------
+\tikzset{
+    component/.style={rectangle,rounded corners,draw=black,thick,align=center,font=\scriptsize,minimum height=0.7cm,text width=2.8cm,fill=gray!10},
+    database/.style={cylinder,shape border rotate=90,aspect=0.25,draw=black,thick,align=center,font=\scriptsize,minimum height=0.8cm,text width=2cm,fill=blue!8},
+    process/.style={rectangle,rounded corners,draw=black,thick,align=center,font=\scriptsize,minimum height=0.7cm,text width=2.8cm,fill=green!8},
+    entity/.style={rectangle,draw=black,thick,align=left,text width=2.8cm,font=\scriptsize,inner sep=4pt,fill=gray!8},
+    connection/.style={-{Stealth[length=2mm]},thick}
+}
+
+\begin{document}
+
+%===============================================================
+% FRONT PAGE (adapted from frontPage.docx)
+%===============================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+    \vspace*{0.8cm}
+
+    {\Large \textbf{Final Year Project Proposal}\par}
+    \vspace{1.4cm}
+
+    {\fontsize{26}{32}\selectfont \textbf{AI Workflow Automation Platform (Web-Based)}\par}
+
+    \vspace{1.6cm}
+
+    {\normalsize
+    Department of Computer Science \& Information Technology\\[10pt]
+    \textbf{Project ID:} \projectid\\[10pt]
+    \textbf{Project Supervisor:}\\[4pt]
+    \supervisorname\par}
+
+    \vspace{1.4cm}
+
+    {\normalsize \textbf{Submitted by:}\par}
+    \vspace{0.4cm}
+    {\normalsize
+    \begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+        \authorname       & \authorreg \\
+        \coauthorname     & \coauthorreg \\
+        \thirdauthorname  & \thirdauthorreg \\
+    \end{tabular}\par}
+
+    \vfill
+
+    {\normalsize
+    \textbf{Punjab College BS Campus}\\
+    31-C Noon Avenue Muslim Town Lahore\\
+    University of Education Lahore\par}
+
+    \vspace{0.8cm}
+\end{titlepage}
+
+%===============================================================
+% FRONT MATTER
+%===============================================================
+\pagenumbering{roman}
+\begingroup
+\pagestyle{empty}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+\setstretch{0.9}
+\setlength{\parskip}{0pt}
+\tableofcontents
+\clearpage
+\endgroup
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+%===============================================================
+% CHAPTER 1
+%===============================================================
+\chapter{Introduction}
+
+\section{Problem Statement}
+Existing automation processes face several challenges:
+\begin{itemize}
+    \item Manual repetitive work across disconnected applications increases time and error risk.
+    \item Complex automations are difficult to design, maintain, and debug.
+    \item Traditional rule-based systems cannot handle unstructured inputs or context-aware decisions well.
+    \item Integrating external APIs often requires custom technical development.
+    \item Reliable execution requires dependency resolution, asynchronous processing, error handling, and execution visibility.
+\end{itemize}
+
+\section{Proposed Solution}
+The proposed platform provides a visual node-based environment for designing and executing automated workflows. Users connect nodes representing triggers, API calls, transformations, conditions, and AI agents. A custom TypeScript workflow engine interprets workflow definitions, resolves dependencies, manages execution state, and coordinates node execution. A separate worker service processes jobs asynchronously using Redis/BullMQ. AI agent nodes can process context, invoke configured tools, and pass structured outputs to downstream nodes.
+
+\section{Project Objectives}
+\begin{enumerate}
+    \item Develop a visual node-based workflow editor.
+    \item Implement a custom TypeScript workflow execution engine with dependency-aware execution.
+    \item Support asynchronous execution through a worker service and job queue.
+    \item Integrate AI agents as first-class workflow nodes with tool access.
+    \item Provide triggers, external integrations, conditional logic, and data transformation.
+    \item Provide execution monitoring, logs, error handling, and workflow history.
+\end{enumerate}
+
+\section{Project Scope}
+\textbf{Included:} visual workflow builder, graph-based execution engine, AI agent nodes, selected external API/webhook integrations, asynchronous worker processing, execution monitoring, and user/workflow management.
+
+\textbf{Limitations:} the initial version will support a limited set of node types and integrations, depend on external LLM providers for AI features, target a limited deployment environment, and exclude advanced enterprise features such as billing, multi-region deployment, and extensive organizational administration.
+
+\section{Project Team and Responsibilities}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|p{3cm}|X|}
+\hline
+\textbf{Member} & \textbf{Responsibilities} \\
+\hline
+Jawad Ahmad & Backend architecture, NestJS API, database schema, authentication, workflow management, and execution coordination. \\
+\hline
+Zaeem Ismail & Frontend workflow editor, node configuration UI, execution monitoring views, and user-facing workflow management interfaces. \\
+\hline
+Huzaifa Butt & Testing strategy, unit/integration testing, deployment configuration, documentation, and quality assurance. \\
+\hline
+\end{tabularx}
+\caption{Project Team and Responsibilities}
+\end{table}
+
+%===============================================================
+% CHAPTER 3
+%===============================================================
+\chapter{Requirements Analysis}
+
+\section{Functional Requirements}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|p{3.2cm}|X|}
+\hline
+\textbf{Module} & \textbf{Requirements} \\
+\hline
+Authentication & Register/login, manage account, and restrict access to authorized resources. \\
+\hline
+Workflow Management & Create, edit, delete, save, activate, and deactivate workflows. \\
+\hline
+Workflow Builder & Add/connect/configure nodes, validate graph structure, and detect invalid dependencies. \\
+\hline
+Execution Engine & Execute nodes by dependency order, pass inputs/outputs, support branching, maintain state, and handle failures. \\
+\hline
+AI Agents & Configure agent nodes, provide upstream context, invoke tools, and return structured outputs. \\
+\hline
+Triggers/Integrations & Support manual execution, webhooks, external API requests, and configurable credentials. \\
+\hline
+Monitoring & Display execution status, node results, logs, errors, and execution history. \\
+\hline
+\end{tabularx}
+\caption{Functional Requirements Summary}
+\end{table}
+
+\section{Non-Functional Requirements}
+\begin{itemize}
+    \item \textbf{Performance:} Efficient execution with minimal unnecessary delays.
+    \item \textbf{Scalability:} Additional workers can be added for higher workloads.
+    \item \textbf{Reliability:} Retries, timeouts, persistent state, and controlled failure handling.
+    \item \textbf{Security:} Protected credentials, authentication tokens, and workflow data; no plaintext secrets.
+    \item \textbf{Maintainability:} Modular components with clear responsibilities.
+    \item \textbf{Extensibility:} New node types and integrations can be added without major redesign.
+    \item \textbf{Usability:} Clear visual workflow construction and execution inspection.
+\end{itemize}
+
+%===============================================================
+% CHAPTER 4
+%===============================================================
+\chapter{System Design and Architecture}
+
+\section{Architectural Overview}
+The system uses a modular architecture: a frontend visual editor, a NestJS backend API, PostgreSQL for persistent data, Redis/BullMQ for queued jobs, and a separate worker service that runs the workflow execution engine. This separates user-facing requests from long-running workflow execution.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.8cm and 1.1cm]
+\node[component,fill=blue!10] (frontend) {Frontend\\React/Next.js\\React Flow};
+\node[component,fill=blue!10,right=of frontend] (api) {Backend API\\NestJS\\Auth/Workflows};
+\node[database,below left=0.9cm and 0.2cm of api] (db) {PostgreSQL\\Data};
+\node[database,below right=0.9cm and 0.2cm of api] (redis) {Redis\\BullMQ};
+\node[process,below=1.6cm of api] (worker) {Worker Service\\Job Consumer};
+\node[process,below=0.8cm of worker] (engine) {Workflow Engine\\DAG/State/Errors};
+\node[component,below left=0.8cm and 0.2cm of engine] (exec) {Node Executors\\HTTP/Logic/Transform};
+\node[component,below right=0.8cm and 0.2cm of engine] (agent) {AI Agent Module\\LLM/Tools};
+
+\draw[connection] (frontend) -- node[above,font=\scriptsize]{REST} (api);
+\draw[connection] (api) -- (db);
+\draw[connection] (api) -- (redis);
+\draw[connection] (redis) -- (worker);
+\draw[connection] (worker) -- (engine);
+\draw[connection] (engine) -- (exec);
+\draw[connection] (engine) -- (agent);
+\end{tikzpicture}
+\caption{Proposed System Architecture}
+\end{figure}
+
+\section{Technology Stack}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Layer} & \textbf{Technology} & \textbf{Purpose} \\
+\hline
+Frontend & React/Next.js, React Flow & Visual workflow editor and UI. \\
+\hline
+Backend & NestJS, TypeScript & API, validation, auth, workflow management. \\
+\hline
+Database & PostgreSQL, Prisma & Persistent storage and data access. \\
+\hline
+Queue/Workers & Redis, BullMQ & Asynchronous execution jobs. \\
+\hline
+AI & LLM APIs/tool calling & AI agent reasoning and tool invocation. \\
+\hline
+Deployment & Docker & Containerized local/deployment setup. \\
+\hline
+\end{tabularx}
+\caption{Proposed Technology Stack}
+\end{table}
+
+\section{Core Components}
+\textbf{Frontend:} canvas-based workflow construction, node configuration, validation feedback, and execution monitoring.
+
+\textbf{Backend API:} authentication, workflow CRUD, validation, trigger handling, execution requests, and credential management.
+
+\textbf{Workflow Engine:} parses workflow graphs, resolves dependencies, schedules ready nodes, manages input/output state, executes branches, and records failures.
+
+\textbf{Worker Service:} consumes queued jobs, loads workflow definitions, invokes the engine, and updates execution status.
+
+\textbf{AI Agent Module:} runs agent nodes with model configuration, context, and tools; returns structured outputs to downstream nodes.
+
+\section{Data Model}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.7cm and 0.7cm]
+\node[entity] (users) {\textbf{USERS}\\PK user\_id\\email\\password\_hash};
+\node[entity,right=of users] (workflows) {\textbf{WORKFLOWS}\\PK workflow\_id\\FK user\_id\\name\\status};
+\node[entity,right=of workflows] (versions) {\textbf{VERSIONS}\\PK version\_id\\FK workflow\_id\\definition};
+\node[entity,below=of versions] (executions) {\textbf{EXECUTIONS}\\PK execution\_id\\FK version\_id\\status\\timestamps};
+\node[entity,left=of executions] (nodes) {\textbf{NODE\_EXEC}\\PK node\_exec\_id\\FK execution\_id\\input/output};
+\node[entity,below=of users] (creds) {\textbf{CREDENTIALS}\\PK credential\_id\\FK user\_id\\encrypted\_data};
+
+\draw[thick] (users) -- node[above,font=\scriptsize]{1:N} (workflows);
+\draw[thick] (workflows) -- node[above,font=\scriptsize]{1:N} (versions);
+\draw[thick] (versions) -- node[right,font=\scriptsize]{1:N} (executions);
+\draw[thick] (executions) -- node[above,font=\scriptsize]{1:N} (nodes);
+\draw[thick] (users) -- node[left,font=\scriptsize]{1:N} (creds);
+\end{tikzpicture}
+\caption{Simplified Entity Relationship Diagram}
+\end{figure}
+
+\subsection{Database Schema}
+The proposed relational schema is implemented in PostgreSQL. Primary keys uniquely identify records, foreign keys enforce relationships, and sensitive credential values are stored in encrypted form.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{2.4cm}|X|p{4.1cm}|}
+\hline
+\textbf{Table} & \textbf{Key Fields} & \textbf{Constraints / Notes} \\
+\hline
+Users & user\_id, name, email, password\_hash, created\_at, updated\_at & PK: user\_id; UNIQUE: email. \\
+\hline
+Workflows & workflow\_id, user\_id, name, description, status, is\_active, created\_at & PK: workflow\_id; FK: user\_id $\rightarrow$ Users. \\
+\hline
+Workflow\_Versions & version\_id, workflow\_id, version\_no, definition\_json, created\_at & PK: version\_id; FK: workflow\_id $\rightarrow$ Workflows; definition stored as JSONB. \\
+\hline
+Executions & execution\_id, version\_id, trigger\_type, status, started\_at, finished\_at, error\_message & PK: execution\_id; FK: version\_id $\rightarrow$ Workflow\_Versions. \\
+\hline
+Node\_Executions & node\_exec\_id, execution\_id, node\_id, node\_type, status, input\_json, output\_json, error\_message & PK: node\_exec\_id; FK: execution\_id $\rightarrow$ Executions. \\
+\hline
+Credentials & credential\_id, user\_id, integration\_id, name, encrypted\_data, created\_at & PK: credential\_id; FK: user\_id $\rightarrow$ Users; FK: integration\_id $\rightarrow$ Integrations. \\
+\hline
+Integrations & integration\_id, name, provider, auth\_type, config\_schema, status & PK: integration\_id; stores supported service metadata. \\
+\hline
+Execution\_Logs & log\_id, execution\_id, node\_exec\_id, level, message, timestamp & PK: log\_id; FK: execution\_id $\rightarrow$ Executions; optional FK: node\_exec\_id. \\
+\hline
+\end{tabularx}
+\caption{Proposed Database Schema}
+\end{table}
+
+\section{Workflow Execution Process}
+\begin{enumerate}
+    \item User creates and saves a workflow graph in the editor.
+    \item Backend validates and stores the workflow definition.
+    \item A manual action or webhook trigger creates an execution record and enqueues a job.
+    \item Worker retrieves the job and loads the workflow version.
+    \item Engine resolves dependencies, executes ready nodes, and passes outputs downstream.
+    \item AI agent nodes perform model/tool steps and return results.
+    \item Logs, node results, and final execution status are persisted for monitoring.
+\end{enumerate}
+
+\section{Error Handling and Reliability}
+The platform will handle failures at node and workflow levels through execution status tracking, configurable retries, timeouts, failure logs, and controlled propagation of unsuccessful operations. Sensitive credentials will be encrypted and excluded from logs. These mechanisms improve reliability and make workflow behavior observable during debugging.
+
+%===============================================================
+% CHAPTER 5
+%===============================================================
+\chapter{Methodology and Implementation Plan}
+
+\section{Development Methodology}
+The project will follow an iterative, incremental approach. Core editor and execution capabilities will be built first, followed by asynchronous processing, AI agent integration, integrations, and testing. This reduces risk by validating the execution engine before expanding feature scope.
+
+\section{Implementation Phases}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|p{1.1cm}|p{3cm}|X|}
+\hline
+\textbf{Phase} & \textbf{Weeks} & \textbf{Activities} \\
+\hline
+1 & 1--2 & Requirements analysis, feasibility, architecture, and technology selection. \\
+\hline
+2 & 3--4 & Database schema, API design, workflow graph format, and security baseline. \\
+\hline
+3 & 4--6 & Visual workflow editor, node configuration, serialization, and validation. \\
+\hline
+4 & 6--8 & Workflow engine: parsing, dependency resolution, execution state, branching. \\
+\hline
+5 & 8--10 & Redis/BullMQ worker, async execution, retries, timeouts, and persistence. \\
+\hline
+6 & 10--12 & AI agent nodes, LLM/tool integration, external API/webhook integrations. \\
+\hline
+7 & 13--16 & Testing, bug fixing, Docker deployment, documentation, and final submission. \\
+\hline
+\end{tabularx}
+\caption{Implementation Phases and Timeline}
+\end{table}
+
+\section{Project Gantt Chart}
+
+\begin{figure}[H]
+\centering
+\begin{ganttchart}[
+    hgrid,
+    vgrid,
+    y unit chart=0.62cm,
+    title height=1,
+    bar height=0.5,
+    group height=0.62,
+    bar label font=\scriptsize,
+    group label font=\small\bfseries,
+    title label font=\small,
+    milestone label font=\scriptsize,
+    bar/.append style={fill=blue!35},
+    group/.append style={fill=gray!35},
+    milestone/.append style={fill=red},
+    progress label text={},
+    expand chart=\textwidth
+]{1}{16}
+
+\gantttitle{Development Schedule (Weeks)}{16}\\
+\gantttitlelist{1,...,16}{1}\\
+
+\ganttgroup{Planning \& Design}{1}{4}\\
+\ganttbar{Requirements analysis}{1}{2}\\
+\ganttbar{System design \& schema}{3}{4}\\
+
+\ganttgroup{Core Development}{5}{12}\\
+\ganttbar{Frontend workflow editor}{4}{6}\\
+\ganttbar{Workflow execution engine}{6}{8}\\
+\ganttbar{Worker / queue integration}{8}{10}\\
+\ganttbar{AI agents \& integrations}{10}{12}\\
+
+\ganttgroup{Testing \& Delivery}{13}{16}\\
+\ganttbar{Testing, deployment, docs}{13}{16}\\
+\ganttmilestone{Final Submission}{16}
+
+\end{ganttchart}
+\caption{Sixteen-Week Project Gantt Chart}
+\end{figure}
+
+\section{Testing Strategy}
+\begin{itemize}
+    \item \textbf{Unit testing:} graph utilities, validators, node executors, and service logic.
+    \item \textbf{Integration testing:} frontend-backend, API-database, queue-worker, and AI provider interactions.
+    \item \textbf{Workflow testing:} DAG execution, branching, parallel branches, and data passing.
+    \item \textbf{Failure testing:} invalid inputs, external API failures, AI timeouts, retries, and worker failures.
+\end{itemize}
+
+%===============================================================
+% CHAPTER 6
+%===============================================================
+\chapter{Feasibility, Risks, and Expected Outcomes}
+
+\section{Feasibility}
+\textbf{Technical:} The stack uses established tools (TypeScript, NestJS, PostgreSQL, Redis, Docker, React Flow). AI features use external LLM APIs, avoiding local model hosting costs.
+
+\textbf{Economic:} Most components are open-source; main costs are limited to optional AI API usage, hosting, or domain resources.
+
+\textbf{Operational:} The visual editor lowers the barrier to automation, while logs and execution history improve debugging and trust.
+
+\textbf{Schedule:} An MVP-first incremental plan makes delivery feasible within the academic timeline.
+
+\section{Risk Assessment}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|p{2.8cm}|X|X|}
+\hline
+\textbf{Risk} & \textbf{Impact} & \textbf{Mitigation} \\
+\hline
+Incorrect graph execution & Wrong order or deadlocks. & DAG validation, topological ordering, and execution tests. \\
+\hline
+Unreliable AI output & Invalid or inconsistent agent responses. & Structured outputs, validation, retries, and fallback handling. \\
+\hline
+External API failures & Node/workflow failures. & Timeouts, retries, error logging, and failure propagation. \\
+\hline
+Credential exposure & Security breach. & Encryption, secret management, access control, and no plaintext storage. \\
+\hline
+Scope creep & Delayed completion. & Prioritize MVP: editor, engine, worker, limited integrations, basic AI node. \\
+\hline
+\end{tabularx}
+\caption{Risk Assessment and Mitigation}
+\end{table}
+
+\section{Expected Outcomes}
+The project is expected to deliver a functional web-based workflow automation platform with a visual editor, custom TypeScript execution engine, asynchronous worker processing, basic integrations, AI agent nodes, execution monitoring, and technical documentation. Future enhancements may include more integrations, human-in-the-loop approvals, scheduling, version rollback, analytics, collaboration, and distributed execution.
+
+%===============================================================
+% CHAPTER 7
+%===============================================================
+\chapter{Conclusion}
+This proposal presents an AI-powered workflow automation platform that combines visual workflow construction, graph-based execution, asynchronous processing, and AI agent capabilities. The proposed system addresses the limitations of manual cross-application processes and purely rule-based automation by allowing users to build workflows that include both deterministic operations and context-aware AI nodes.
+
+The modular architecture---React/Next.js frontend, NestJS backend, PostgreSQL, Redis/BullMQ workers, and a custom TypeScript execution engine---provides a maintainable foundation for reliable execution and future extension. Successful implementation will demonstrate practical application of software engineering, system architecture, graph algorithms, distributed processing, and AI integration in a real-world automation platform.
+
+\end{document}
